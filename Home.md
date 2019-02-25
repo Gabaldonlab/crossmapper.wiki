@@ -1,6 +1,3 @@
-## Welcome to the Crossmapper usage tutorial!
-
-
 ### Introduction  
 In this tutorial we will guide the user of Crossmapper through the main steps of the analysis starting from the software installation up to interpretation of obtained results.
 
