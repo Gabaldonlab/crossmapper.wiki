@@ -151,7 +151,7 @@ On the other hand, for the read simulation and mapping steps Crossmapper also ge
 
 #### Report files and plots
 
-The major file produced by Crossmapper is [report.html](https://www.dropbox.com/s/4ethr0scuyrme3p/CALB_A_vs_B_5_mism.html?dl=0) (please download to display properly), which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
+The major file produced by Crossmapper is [report.html](https://www.dropbox.com/s/4d2x24cudlepe9c/CALB_A_vs_B_5_mism.html?dl=0) (please download to display properly), which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
 The first graph is a line plot that shows the total number cross-mapped reads per read length. This plot shows mapping statistics for the following ermap categories:
 For each single- and paired-end reads it shows 
 1. uniquely crossmapped reads (reads originated on one genome but uniquely mapped to other genomes);
@@ -192,7 +192,7 @@ In this example we show the usage of Crossmapper in planning host-pathogen inter
 
 `crossmapper -g C_glabrata_CBS138_current_chromosomes.fasta Homo_sapiens.GRCh38.dna.primary_assembly.fa -a C_glabrata_CBS138_current_features.gff Homo_sapiens.GRCh38.94.gtf -gn yeast human -rlay both -rlen 50,75,100,125 -N 30000000 10000000 -r 0.03 -R 0.03 -gb -t 10`
         
-The [results](https://www.dropbox.com/s/gboznk8iuwdp8bn/report_human_cglab.html?dl=0) demonstrate that there is a negligible amount of crossmapping between the two species, thus dual RNA-Seq analysis with these two species will not suffer from poor read separation.
+The [results](https://www.dropbox.com/s/582kyafudzaqb9w/report_human_cglab.html?dl=0) demonstrate that there is a negligible amount of crossmapping between the two species, thus dual RNA-Seq analysis with these two species will not suffer from poor read separation.
 
 ##### Example 3
 
@@ -204,7 +204,7 @@ The following Crossmapper command will be used:
 
 `crossmapper DNA -t 8 -gb -rlay both -g Homo_sapiens.GRCh38.dna.primary_assembly.fa Mus_musculus.GRCm38.dna.primary_assembly.fa Drosophila_melanogaster.BDGP6.dna.toplevel.fa Caenorhabditis_elegans.WBcel235.dna.toplevel.fa -gn human mouse fly nematode -N 2500000 2500000 2500000 2500000 -rlen 50,75,100,125,150 -r 0.01`
 
-The [results of Crossmapper](https://www.dropbox.com/s/brzft8s2m2htyhl/report_4_sp.html?dl=0) show that crossmapping rate between 4 species is generally very low with the highest observed between human reads and mouse genome (0.64%). On the other hand, using paired-end sequencing even with 50 bp reads almost entirely eliminates crossmapping, demonstrating that 4 abovementioned species can be successfully sequenced as one sample almost without crossmapping bias. 
+The [results of Crossmapper](https://www.dropbox.com/s/4xu1n4ch0x4gy0u/report_4_sp.html?dl=0) show that crossmapping rate between 4 species is generally very low with the highest observed between human reads and mouse genome (0.64%). On the other hand, using paired-end sequencing even with 50 bp reads almost entirely eliminates crossmapping, demonstrating that 4 abovementioned species can be successfully sequenced as one sample almost without crossmapping bias. 
 #### References
 
 Westermann, A. J., & Vogel, J. (2018). Host-Pathogen Transcriptomics by Dual RNA-Seq. In Bacterial Regulatory RNA (pp. 59-75). Humana Press, New York, NY.
