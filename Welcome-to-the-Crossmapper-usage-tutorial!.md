@@ -52,7 +52,7 @@ conda create -n py36 python=3.6
 source activate py36
 
 ## install crossmapper
-conda install -c bioconda crossmapper
+conda install -c gabaldonlab -c bioconda crossmapper
 ```
 
 The fist two steps are optional if python3.6 is already used.
