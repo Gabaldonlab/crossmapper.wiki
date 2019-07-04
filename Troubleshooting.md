@@ -1,4 +1,4 @@
-# Resolving missing link to libcrypto/openssl on OSX  
+# 1 Resolving missing link to libcrypto/openssl on OSX  
 When running the Crossmapper on Mac machine in conda environment, users can possibly encounter the following error:
 
 dyld: Library not loaded: @rpath/libcrypto.1.0.0.dylib
