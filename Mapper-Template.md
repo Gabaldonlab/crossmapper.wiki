@@ -120,3 +120,32 @@ Here is a list of variable that can be used inside command templates.
 * `{ref_index}` : {ref_dir}/{ref_prefix}
 * `{genome_len}` : concatenated geneome length calculated from ref_fasta
 using :basename qualifier with {out:basename} with exclude path and extendtion return only [internal pattern with readlen and layout e.g concat_50_PE  ]   
+
+# Notes 
+## YAML : brief introduction
+the configuration file is based on YAML syntax [Ain’t Markup Language](https://yaml.org/) which is human readable format and an easy to understand and work with.
+Basically YAML files have records of key:value pairs for example `mapper_name : mymapper` where  `mapper_name` is a key of a configuration parameter in the file and `mymapper` is its value. YAML files could have sections which is basically a more complex structure of key:value records where is the value of this record is a complex structure itself and could have more key:values parameters. For example the following part
+```YAML
+template:
+  index : "some/cmd/to/index"
+  both : 
+     - "cmd1"
+     - "cmd2"
+```
+also note that to indicate that `index` is part of the template section, you should use a white-space indent, however you can not use tab indentation [YAML Indentation](https://www.tutorialspoint.com/yaml/yaml_indentation_and_separation.htm).
+
+YAML References 
+* [YAML Ain’t Markup Language](https://yaml.org/)
+* [YAML Tutorial](https://www.tutorialspoint.com/yaml)
+
+## bash command in template
+* Bash Redirection : you can redirect stdout to a file in any template command for example 
+```YAML
+---
+template:
+   se : "bwa mem {ref_index} {1} > {outputfile}"
+```
+this will redirect bwa stdout to `{outputfile}`. 
+However current implementation of crossmapper support stdout only.
+* Bash Piping : current implementation of crossmapper does not support piping. However if you require such behaviour you can use multiple commands in the template and use intermediate file. We found for current requirements of crossmapper it is not important to add support for this feature.
+* Bash variables : current implementation of crossmapper does not support this. any command templates should not use bash variable, any variables substitution between curly brackets `{var_name}` will be interpreted as internal crossmapper variable as stated in this documentation and if not found by crossmapper will cause an internal error.
