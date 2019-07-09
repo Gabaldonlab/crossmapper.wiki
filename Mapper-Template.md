@@ -132,7 +132,7 @@ using :basename qualifier with {out:basename} with exclude path and extendtion r
 # Notes 
 ## YAML : brief introduction
 the configuration file is based on YAML syntax [Ain’t Markup Language](https://yaml.org/) which is human readable format and an easy to understand and work with.
-Basically YAML files have records of key:value pairs for example `mapper_name : mymapper` where  `mapper_name` is a key of a configuration parameter in the file and `mymapper` is its value. YAML files could have sections which is basically a more complex structure of key:value records where is the value of this record is a complex structure itself and could have more key:values parameters. For example the following part
+Basically YAML files have records of key:value pairs for example `mapper_name : mymapper` where  `mapper_name` is a key of a configuration parameter in the file and `mymapper` is its value. YAML files could have sections which is basically a more complex structure of key:value records where the value of this record is a complex structure itself and could have more key:values parameters. For example the following part
 ```YAML
 template:
   index : "some/cmd/to/index"
