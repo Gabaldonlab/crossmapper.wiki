@@ -209,7 +209,7 @@ The following Crossmapper command will be used:
 The [results of Crossmapper](https://www.dropbox.com/s/4xu1n4ch0x4gy0u/report_4_sp.html?dl=0) show that crossmapping rate between 4 species is generally very low with the highest observed between human reads and mouse genome (0.64%). On the other hand, using paired-end sequencing even with 50 bp reads almost entirely eliminates crossmapping, demonstrating that 4 abovementioned species can be successfully sequenced as one sample almost without crossmapping bias. 
 
 ### Running the Crossmapper with a desired mapping software
-Crossmapper allows the users to use any desired mapping software instead of default BWA and STAR. To do it, users need to supply the Crossmapper with the configuration file indicating the software with all its parameters. Several configuration files, namely for Bowtie2, HISAT2 and NGM mappers are provided in config_examples folder with .yaml extension. 
+Crossmapper allows the users to use any desired mapping software instead of default BWA and STAR. To do it, users need to supply the Crossmapper with the configuration file indicating the software with all its parameters. Several configuration files, namely for Bowtie2, HISAT2 and NGM mappers are provided in config_examples folder with .yaml extension. A detailed documentation on how to build a configuration file is given [here](https://github.com/Gabaldonlab/crossmapper/wiki/Mapper-Template).
 
 
 #### References
