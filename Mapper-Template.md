@@ -1,5 +1,5 @@
 # Writing Mapper Template
-To write a new mapper template you will need at least minimal YAML configuration template similar to the following
+To write a new mapper template you will need at least a minimal YAML configuration template similar to the following
 Minimal Template Example
 ```YAML
 # mapper type DNA/RNA
@@ -8,8 +8,6 @@ type: DNA
 dep: bioconda/bwa
 # mapper name, this name will be used to name output directories [optional] default: mapper
 mapper_name : bwa
-# output type sam/bam [optional] default: sam
-output_type : sam
 template:
   # index template
   index : "bwa index -p {ref_index} {ref_fasta}"
@@ -22,14 +20,15 @@ template:
 ```
 
 ## Configuration controls
-### Requirements
 this section describe minimal requirement configuration controls, that needed to be in the template.
+
+### Requirements
 ####  Mapper type
 ```yaml
 ## RNA/DNA
 type: DNA
 ```
-### Templates
+#### Templates
 inside the template section there should be two subsection `index` command and mapping commands  `se` and 'pe' , or in case both command are the same then use `both` section instead. All those section can accept one command template or a list of commands that will be executed in order.
 #### index
 you can specify the index command of the mapper in this configuration section. 
@@ -78,7 +77,7 @@ if you want crossmapper to install the mapper package before running the templat
 dep: bioconda/star
 ```
 where you need to specify the channel first then the package name. This will be usual if you want to share the template with other and let the template install the package for them if they do have already.
-####  Mapper Name [Optional] 
+####  Mapper Name 
 you can specify a custom name for the mapper that will be used in output messages logs and naming output folders.  if you did not specify it the default name will. The default is `mapper` 
 ```yaml
 mapper_name : mymapper
@@ -98,18 +97,24 @@ outputfile_pattern: "{outputfile_prefix}_Aligned.sortedByCoord.out.bam"
 ```
 ## Variables
 templates use variable to be substituted with values according to the current files being processed.
-Here is a list of variable that can be used inside command templates.
+Here is a list of variable that can be used inside command templates. Crossmapper treats any string surrounded with curly brackets e.g. `{var_name}` as variable name , that will be substituted with the corresponding value before executing the command
 
-* `{base_dir}` : `-o` option of crossmapper. 
-* `{output_dir}` : output directory this will be the whole path to mapping output folder which is `{base_dir}/{mapper_name}_output` 
+
+### Variables related to output directories
+* `{base_dir}` : `-o` option of crossmapper, . 
+* `{output_dir}` : output directory this will be the whole path to mapping output folder which is `{base_dir}/{mapper_name}_output`
+
+
+### Variables related to input files
 * `{1}` and `{2}` : fastq files
+* `{layout}` : PE or SE
+* `{read_len}` : read len 
 
+### Variables related to output files
 * `{outputfile}` : this would be the file name with full path {base_dir}/{outputdir_name}_output/{outputfile_pattern}
 * `{outputfile_pattern}` : same as given in the template configuration or the default value
 * `{outputfile_prefix}` : `concat_{read_len}_{layout}` 
 * `{output_type}` : output file format sam/bam
-* `{layout}` : PE or SE
-* `{read_len}` : read len 
 
 
 ### Variables related to index command
@@ -121,6 +126,9 @@ Here is a list of variable that can be used inside command templates.
 * `{genome_len}` : concatenated geneome length calculated from ref_fasta
 using :basename qualifier with {out:basename} with exclude path and extendtion return only [internal pattern with readlen and layout e.g concat_50_PE  ]   
 
+### Variables related to other crossmapper options
+* `{n_threads}` : Number of cores to be used for all multicore-supporting steps, `-t/--threads` crossmapper option
+* `{tmp_dir}` : local temporary directory, `-star_tmp` crossmapper option
 # Notes 
 ## YAML : brief introduction
 the configuration file is based on YAML syntax [Ain’t Markup Language](https://yaml.org/) which is human readable format and an easy to understand and work with.
