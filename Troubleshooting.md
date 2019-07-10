@@ -21,3 +21,18 @@ To fix the issue, run inside the conda environemnt run:
 ```bash
 conda install -c conda-forge ncurses
 ```
+
+
+# 3 Samtool sort error
+If you encounter the following error:
+
+```
+dyld: Symbol not found: _stdscr
+  Referenced from: /Users/hrant/anaconda3/envs/crossmapper_v2/bin/samtools
+  Expected in: /Users/hrant/anaconda3/envs/crossmapper_v2/bin/../lib/libncursesw.6.dylib
+ in /Users/hrant/anaconda3/envs/crossmapper_v2/bin/samtools
+```
+
+Try installing ncurses in conda environment:
+
+`conda install -c conda-forge ncurses`
