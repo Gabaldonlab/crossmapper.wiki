@@ -212,9 +212,9 @@ The [results of Crossmapper](https://www.dropbox.com/s/4xu1n4ch0x4gy0u/report_4_
 Crossmapper allows the users to use any desired mapping software instead of default BWA and STAR. To do it, users need to supply the Crossmapper with the configuration file indicating the software with all its parameters. Several configuration files, namely for Bowtie2, HISAT2 and NGM mappers are provided in config_examples folder with .yaml extension.
 For example, on can run Crossmapper using Hisat2 software:
 
-```
+`
 crossmapper RNA -g C_alb_A.fasta C_alb_B.fasta -a C_alb_A.gff C_alb_B.gff -gn A_hapl B_hapl --mapper-template hisat2.yaml -gb -N 1000000 1000000 -rlen 50,75 -rlay both -o output_folder_hisat
-```
+`
 A detailed documentation on how to build a configuration file is given [here](https://github.com/Gabaldonlab/crossmapper/wiki/Mapper-Template).
 
 
